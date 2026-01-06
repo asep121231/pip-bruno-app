@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Status Aktivasi PIP - Kec. Bruno</title>
+    <meta name="description" content="Aplikasi update status aktivasi PIP untuk SD Negeri Kecamatan Bruno">
     <link rel="stylesheet" href="style.css">
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- SheetJS for XLSX export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <!-- Header -->
@@ -16,11 +23,15 @@
                 <p class="subtitle">Kecamatan Bruno - Kabupaten Purworejo</p>
             </div>
             <div class="header-actions">
+                <button class="btn btn-secondary" onclick="refreshData()" title="Refresh dari server">
+                    🔄 Refresh
+                </button>
                 <label class="btn btn-secondary" for="importFile">
                     📥 Import JSON
                 </label>
                 <input type="file" id="importFile" accept=".json" style="display: none;">
-                <button class="btn btn-primary" onclick="exportData()">📤 Export JSON</button>
+                <button class="btn btn-secondary" onclick="exportData()">📤 Export JSON</button>
+                <button class="btn btn-primary" onclick="exportExcel()">📊 Export Excel</button>
             </div>
         </header>
 
@@ -159,4 +170,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>

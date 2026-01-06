@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #4285f4;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3367d6;
+        }
+
+        .info {
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <p>Paste isi file <code>data/pip_bruno.json</code> di bawah ini:</p>
+    <textarea id="jsonData" placeholder='{"students": [...], "schools": [...]}'></textarea>
+    <button onclick="importData()">Import Data</button>
+    <p class="info">Data akan menggantikan semua data yang ada di sheet.</p>
+
+    <script>
+        function importData() {
+            const data = document.getElementById('jsonData').value;
+            try {
+                JSON.parse(data);
+                google.script.run
+                    .withSuccessHandler(() => {
+                        alert('Import berhasil!');
+                        google.script.host.close();
+                    })
+                    .withFailureHandler(err => alert('Error: ' + err))
+                    .initializeData(JSON.parse(data));
+            } catch (e) {
+                alert('JSON tidak valid: ' + e.message);
+            }
+        }
+    </script>
+</body>
+
+</html>
